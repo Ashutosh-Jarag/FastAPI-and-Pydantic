@@ -1,0 +1,7 @@
+myenv
+*.pyc
+__pycache__
+.vscode/
+.idea/
+Insurance_model/__pycache__
+Insurance_model/myenv

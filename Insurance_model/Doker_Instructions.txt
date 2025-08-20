@@ -1,0 +1,132 @@
+1. Install Docker
+
+2. Check installed or not
+
+ docker --version
+
+3. Setup Dockerfile                                                                                                             
+
+# Use official Python image
+FROM python:3.10-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy project files
+COPY . .
+
+# Expose port
+EXPOSE 8000
+
+# Run FastAPI app using uvicorn
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+4. Create a .dockerignore File (optional but recommended)
+
+# .dockerignore
+.git
+.gitignore
+.DS_Store
+.vscode
+.idea
+__pycache__
+*.pyc
+*.pyo
+*.swp
+*.swo
+*.egg-info
+dist/
+build/
+*.egg
+*.egg-info/
+*.pyd
+*.so
+*.pyd
+*.pyo
+*.pyc
+*.pyd
+*.pyo
+*.pyc
+*.pyd
+*.pyo
+
+
+5. Build Docker Image
+
+docker build -t <username>/<image-name>:latest .
+
+Example1 - docker build -t dellmartin/fastapi-app:latest .
+
+Example2 - docker build -t fastapi-app .
+
+
+
+6. Tag the docker image
+
+docker tag <tag-name> <username>/<image-name>:latest
+
+Example -  docker tag fastapi-app dellmartin/fastapi-app:latest
+
+
+or 
+
+docker tag <tag-name> <username>/<image-name>:v1.0
+
+
+
+
+7. Login to Docker Hub
+
+docker login
+
+
+
+
+8. Push to image to HUb
+
+docker push dellmartin/fastapi-app:latest
+
+or
+
+docker push dellmartin/fastapi-app:v1.0
+
+
+9. List Local Images
+
+docker images
+
+Sample output:
+
+REPOSITORY               TAG       IMAGE ID       SIZE
+dellmartin/fastapi-app   latest    b7ece7f89495   1.41GB
+fastapi-app              latest    af0593c11ed8   1.41GB
+
+
+10. Delete docker image
+
+❌ Delete a specific image by name:
+
+docker rmi dellmartin/fastapi-app:latest
+
+❌ Delete using image ID:
+
+docker rmi b7ece7f89495
+
+🧹 Clean up dangling images:
+
+docker image prune
+
+
+11. Run Docker Container Locally
+
+docker run -d -p 8000:8000 dellmartin/fastapi-app:latest
+
+12. Step 12: View Images on Docker Hub
+
+Go to: https://hub.docker.com/repositories
+
+Find your image under your username.

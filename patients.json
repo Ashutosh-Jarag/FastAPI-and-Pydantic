@@ -1,0 +1,95 @@
+[
+  {
+    "patientId": "P001",
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "age": 35,
+    "gender": "Female",
+    "contact": {
+      "phone": "555-123-4567",
+      "email": "alice.smith@example.com"
+    },
+    "medicalHistory": [
+      "Hypertension",
+      "Type 2 Diabetes"
+    ],
+    "lastVisitDate": "2024-06-15"
+  },
+  {
+    "patientId": "P002",
+    "firstName": "Bob",
+    "lastName": "Johnson",
+    "age": 52,
+    "gender": "Male",
+    "contact": {
+      "phone": "555-987-6543",
+      "email": "bob.j@example.com"
+    },
+    "medicalHistory": [
+      "Asthma"
+    ],
+    "lastVisitDate": "2024-07-01"
+  },
+  {
+    "patientId": "P003",
+    "firstName": "Charlie",
+    "lastName": "Brown",
+    "age": 28,
+    "gender": "Non-binary",
+    "contact": {
+      "phone": "555-111-2222",
+      "email": "charlie.b@example.com"
+    },
+    "medicalHistory": [],
+    "lastVisitDate": "2023-11-20"
+  },
+  {
+    "patientId": "P004",
+    "firstName": "Diana",
+    "lastName": "Prince",
+    "age": 41,
+    "gender": "Female",
+    "contact": {
+      "phone": "555-333-4444",
+      "email": "diana.p@example.com"
+    },
+    "medicalHistory": [
+      "Migraines",
+      "Allergies (Pollen)"
+    ],
+    "lastVisitDate": "2024-05-10"
+  },
+  {
+    "id": "P030",
+    "name": "Ashutosh",
+    "city": "Kolhapur",
+    "age": 25,
+    "gender": "male",
+    "height": 1.75,
+    "weight": 70.0,
+    "bmi": 22.86,
+    "status": "Normal"
+  },
+  {
+    "id": "P003",
+    "name": "Ashutosh",
+    "city": "Kolhapur",
+    "age": 25,
+    "gender": "male",
+    "height": 1.75,
+    "weight": 70.0,
+    "bmi": 22.86,
+    "status": "Normal"
+  },
+  {
+    "id": "P013",
+    "name": "Ashutosh",
+    "city": "Kolhapur",
+    "age": 25,
+    "gender": "male",
+    "height": 1.75,
+    "weight": 70.0,
+    "bmi": 22.86,
+    "status": "Normal"
+  }
+]

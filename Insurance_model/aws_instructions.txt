@@ -1,0 +1,87 @@
+1. Launch an EC2 Instance
+2. Connect to EC2 via SSH
+3. Install Docker
+
+Run the following commands:
+
+sudo dnf update -y
+sudo dnf install docker -y
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo usermod -aG docker ec2-user
+exit
+
+
+4. Reconnet
+
+5. Pull and Run Docker Container
+
+docker pull dellmartin/fastapi-app
+docker run -d -p 8080:80 dellmartin/fastapi-app
+
+ note -    -p 8080:80 maps container's port 80 to EC2's port 8080.
+
+6. Allow Inbound Traffic on Port 8080
+
+Make sure your Security Group allows TCP 8080:
+
+    Go to EC2 Dashboard → Instances → Security → Security Groups
+
+    Edit Inbound rules
+
+        Type: Custom TCP
+
+        Port: 8080
+
+        Source: Anywhere (0.0.0.0/0)
+
+
+7. Access the FastAPI App in Browser
+
+http://<your-ec2-public-ip>:8080
+
+Example:
+
+http://16.171.138.80:8080
+
+
+8. View Container Logs (if needed)
+
+docker ps -a
+docker logs <container_id>
+
+
+docker stop <container_id>
+docker rm <container_id>
+docker image prune -a
+
+
+
+To stop 
+
+✅ Step 1: List Running Containers
+
+docker ps
+
+You’ll see output like:
+
+CONTAINER ID   IMAGE                     COMMAND       PORTS                  NAMES
+625bc5fa1628   dellmartin/fastapi-app    ...           0.0.0.0:8080->80/tcp   some-name
+
+
+✅ Step 2: Stop the Container
+
+Use the CONTAINER ID or NAMES from the above:
+
+docker stop 625bc5fa1628
+
+Or by name:
+
+docker stop some-name
+
+
+✅ Step 3 (Optional): Remove the Container
+
+If you no longer need the container:
+
+docker rm 625bc5fa1628
